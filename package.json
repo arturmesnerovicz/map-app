@@ -1,0 +1,43 @@
+{
+  "name": "mapa-clientes-studio",
+  "version": "1.1.0",
+  "description": "Editor de mapas pontilhados e marcadores de clientes",
+  "private": true,
+  "main": "desktop.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.6.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.mapaclientes.studio",
+    "productName": "Mapa de Clientes Studio",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "desktop.cjs",
+      "index.html",
+      "app.js",
+      "geometry.js",
+      "style.css",
+      "assets/app.ico"
+    ],
+    "win": {
+      "icon": "assets/app.ico",
+      "signAndEditExecutable": false,
+      "artifactName": "Mapa-de-Clientes-Studio-${version}-Windows-${arch}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "installerIcon": "assets/app.ico",
+      "uninstallerIcon": "assets/app.ico"
+    }
+  }
+}
